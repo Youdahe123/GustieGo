@@ -12,8 +12,6 @@ const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 dotenv.config({path:path.join(__dirname,'jwt.env')});
-console.log(process.env.JWT_KEY)
-
 router.post('/register',async (req,res) =>{
     try{
         const hashedUser = await bcrypt.hash(req.body.password,10)
